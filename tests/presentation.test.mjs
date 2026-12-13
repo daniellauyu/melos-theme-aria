@@ -71,7 +71,7 @@ it('首页单栏保留正文区动态与热力图，不影响其他页面；旧�
 });
 
 it('多套背景底纹输出对应 body 类名并兼容旧版 showGridBg 布尔开关', () => {
-  for (const pattern of ['grid', 'dots', 'diagonal', 'crosshatch', 'blueprint', 'ruled', 'aurora']) {
+  for (const pattern of ['grid', 'dots', 'diagonal', 'crosshatch', 'blueprint', 'ruled', 'aurora', 'cosmos']) {
     const { bodyClasses } = presentation.styles({
       ...site,
       appearance: { ...site.appearance, bgPattern: pattern, showGridBg: true },

@@ -130,6 +130,7 @@ const accentPresets = [
             { value: 'blueprint', label: '工程蓝图', desc: '大格加小格双层图纸' },
             { value: 'ruled', label: '信纸横线', desc: '安静的书页横线质感' },
             { value: 'aurora', label: '柔光漫射', desc: '随主题色自适应柔和光晕' },
+            { value: 'cosmos', label: '星海宇航', desc: '气球宇航员与星空线稿' },
             { value: 'none', label: '纯色无底纹', desc: '纯净纯色背景' },
           ] as const).map(({ value, label, desc }) => {
             const currentPattern = site.appearance.bgPattern ?? (site.appearance.showGridBg ? 'grid' : 'none');
@@ -1356,6 +1357,20 @@ const accentPresets = [
     background-image:
       radial-gradient(circle at 18% 20%, var(--sw-glow), transparent 65%),
       radial-gradient(circle at 85% 82%, rgba(56, 189, 248, 0.2), transparent 65%);
+  }
+  .swatch-cosmos .swatch-light {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44' viewBox='0 0 64 44'%3E%3Cg fill='none' stroke='%23182C47' stroke-opacity='0.34' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='18' cy='18' r='6.5'/%3E%3Crect x='13.5' y='15.6' width='9' height='5' rx='2.5'/%3E%3Cpath d='M13 24.5h10a5 5 0 0 1 5 5v3H8v-3a5 5 0 0 1 5-5Z'/%3E%3Cpath d='M26 24c3-3.5 4.5-7 4-11' stroke-dasharray='1.5 2'/%3E%3Ccircle cx='30' cy='9.5' r='2.8' stroke='%23D9822B' stroke-opacity='0.55'/%3E%3Ccircle cx='50' cy='28' r='4.2'/%3E%3Cellipse cx='50' cy='28' rx='8.5' ry='2.4' transform='rotate(-18 50 28)' stroke='%23326D8D' stroke-opacity='0.48'/%3E%3Cpath d='M48 9l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z'/%3E%3C/g%3E%3Cg fill='%23182C47' fill-opacity='0.3'%3E%3Ccircle cx='8' cy='9' r='1'/%3E%3Ccircle cx='38' cy='36' r='1'/%3E%3Ccircle cx='58' cy='14' r='.9'/%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(circle at 18% 20%, rgba(50, 109, 141, 0.14), transparent 70%);
+    background-size: 64px 44px, cover;
+    background-position: center;
+  }
+  .swatch-cosmos .swatch-dark {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44' viewBox='0 0 64 44'%3E%3Cg fill='none' stroke='%23E6F0FF' stroke-opacity='0.34' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='18' cy='18' r='6.5'/%3E%3Crect x='13.5' y='15.6' width='9' height='5' rx='2.5'/%3E%3Cpath d='M13 24.5h10a5 5 0 0 1 5 5v3H8v-3a5 5 0 0 1 5-5Z'/%3E%3Cpath d='M26 24c3-3.5 4.5-7 4-11' stroke-dasharray='1.5 2'/%3E%3Ccircle cx='30' cy='9.5' r='2.8' stroke='%23FFC675' stroke-opacity='0.65'/%3E%3Ccircle cx='50' cy='28' r='4.2'/%3E%3Cellipse cx='50' cy='28' rx='8.5' ry='2.4' transform='rotate(-18 50 28)' stroke='%2372D5E7' stroke-opacity='0.58'/%3E%3Cpath d='M48 9l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z' stroke='%23FFC675' stroke-opacity='0.6'/%3E%3C/g%3E%3Cg fill='%23F6FAFF' fill-opacity='0.45'%3E%3Ccircle cx='8' cy='9' r='1'/%3E%3Ccircle cx='38' cy='36' r='1'/%3E%3Ccircle cx='58' cy='14' r='.9'/%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(circle at 80% 80%, rgba(153, 153, 255, 0.24), transparent 72%);
+    background-size: 64px 44px, cover;
+    background-position: center;
   }
   .bg-pattern-meta {
     display: flex;
