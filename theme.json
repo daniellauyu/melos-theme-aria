@@ -1,0 +1,113 @@
+{
+  "id": "aria",
+  "name": "Aria · 咏叹",
+  "version": "0.1.0",
+  "themeApiVersion": 1,
+  "engine": "melos",
+  "entry": "src/Shell.astro",
+  "style": "src/theme.css",
+  "assets": [
+    "aria-theme-init.js",
+    "aria-theme.js",
+    "aria-sidebar-editor.js",
+    "aria-brand"
+  ],
+  "description": "双栏杂志、推荐专题、多维文章流、双热力图与亮暗双色",
+  "swatches": [
+    "#efefef",
+    "#303133",
+    "#fb6c28"
+  ],
+  "settings": [
+    {
+      "id": "appearance",
+      "label": "主题外观",
+      "section": "外观与布局",
+      "preview": "home"
+    },
+    {
+      "id": "home",
+      "label": "首页与公告",
+      "section": "外观与布局",
+      "preview": "home"
+    },
+    {
+      "id": "aside",
+      "label": "侧边栏与博主",
+      "section": "外观与布局",
+      "preview": "home"
+    },
+    {
+      "id": "nav_footer",
+      "label": "导航、页脚与社交",
+      "section": "导航与页面",
+      "preview": "home"
+    },
+    {
+      "id": "moments",
+      "label": "动态页",
+      "section": "导航与页面",
+      "preview": "moments"
+    },
+    {
+      "id": "pages",
+      "label": "页面标题与布局",
+      "section": "导航与页面",
+      "preview": "article"
+    },
+    {
+      "id": "search",
+      "label": "搜索页",
+      "section": "导航与页面"
+    },
+    {
+      "id": "reading",
+      "label": "文章排版",
+      "section": "文章阅读",
+      "preview": "article",
+      "fields": [
+        {
+          "key": "fontSize",
+          "label": "桌面字号（像素）",
+          "min": 14,
+          "max": 22,
+          "step": 0.5,
+          "default": 15.5
+        },
+        {
+          "key": "mobileFontSize",
+          "label": "手机字号（像素）",
+          "min": 14,
+          "max": 22,
+          "step": 0.5,
+          "default": 15.5
+        },
+        {
+          "key": "lineHeight",
+          "label": "正文行高（倍）",
+          "min": 1.4,
+          "max": 2.4,
+          "step": 0.05,
+          "default": 1.85
+        },
+        {
+          "key": "paragraphGap",
+          "label": "段落间距（em）",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.85
+        }
+      ]
+    },
+    {
+      "id": "code_social",
+      "label": "代码块",
+      "section": "文章阅读",
+      "preview": "article"
+    }
+  ],
+  "melosVersion": {
+    "min": "0.1.18"
+  }
+}

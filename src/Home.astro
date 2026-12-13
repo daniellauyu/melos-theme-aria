@@ -1,0 +1,25 @@
+---
+import { homeSidebar } from './presentation';
+import Base from '@melos/layout';
+import { HomeSections, renderNoticeHtml, type HomeProps as Props } from '@melos/theme';
+import HomeCarousel from './HomeCarousel.astro';
+const { site, carousel, popularPosts } = Astro.props;
+const singleColumn = !homeSidebar(site.aside);
+const author = site.aside.authorName || site.profile.name;
+const bio = site.aside.authorBio || site.profile.bio || site.slogan;
+---
+<Base title="首页" description={site.description} isHome {popularPosts}>
+  {site.notice && (!site.aside.showNotice || !homeSidebar(site.aside)) && (
+    <div class="aria-notice" role="status">
+      <span class="aria-notice-tag">公告</span>
+      <div class="aria-notice-body" set:html={renderNoticeHtml(site.notice)} />
+    </div>
+  )}
+  {singleColumn && (author || bio) ? <header class="aria-home-intro">
+    <h1>{site.title}</h1>
+    {author && author !== site.title && <p class="aria-home-author">{author}</p>}
+    {bio && <p>{bio}</p>}
+  </header> : <h1 class="aria-sr-only">{site.title}</h1>}
+  {carousel.length > 0 && <HomeCarousel items={carousel} interval={site.aria.carouselInterval} variant={site.aria.carouselStyle} ratio={site.aria.carouselRatio} imageFit={site.aria.carouselImageFit} defaultSrc={site.home.defaultThumb} />}
+  <HomeSections {...Astro.props} />
+</Base>

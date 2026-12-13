@@ -1,0 +1,22 @@
+---
+import type { ShellProps } from '@melos/theme';
+interface Props {
+  toc: ShellProps['toc'];
+  legacy?: boolean;
+}
+const { toc, legacy = false } = Astro.props;
+---
+<section class:list={['aside-card toc-card', legacy && 'is-legacy']}>
+  <div class="aside-card-head">文章目录</div>
+  <div class="aside-card-body">
+    <ul class="toc-list">
+      {toc.map((item) => (
+        <li>
+          <a class={`toc-link level-${item.level}`} href={`#${item.id}`}>
+            {item.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

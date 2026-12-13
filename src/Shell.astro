@@ -1,0 +1,548 @@
+---
+import { sidebarGroups, sidebarLayout } from './sidebar';
+import SidebarToc from './SidebarToc.astro';
+import {
+  AdPlacement, ActivityHeatmap, AwesomeIcon, CommentBadges, CoverImage, ModuleSlot, SiteLogo, SiteMenu, SiteStatsCard,
+  SOCIAL_URL_CHANNELS, buildSiteStatsRows, commentsEnabled, contentPath, createSiteRuntimeClock,
+  excerpt, formatDate, normalizeHost, orderedCategoryTerms, postListPath, renderFooterLinks, renderNoticeHtml,
+  sectionPath, taxonomyPath, type ShellProps as Props,
+} from '@melos/theme';
+import FooterDirectory from './FooterDirectory.astro';
+import SocialIcon from './SocialIcon.astro';
+import AriaModeMenu from './AriaModeMenu.astro';
+
+const { site, nav, toc, showAside, publishedPosts, publishedMoments, publishedPages, asideHeatmap, footerStats } = Astro.props;
+const { showAdminShortcut, showRandomPost, isArticle, isHome } = Astro.props;
+const { recentComments } = Astro.props;
+const { popularPosts = [] } = Astro.props;
+const { footerLinks, footerFriends } = Astro.props;
+const { primary: side, secondary: otherSide, primaryCards, secondaryCards, custom } = sidebarLayout(site.aside, Astro.props.page);
+const visibleWith = (legacy: boolean) => Boolean(custom) || legacy;
+const displayedCards = new Set([...primaryCards, ...secondaryCards]);
+const sideCategories = showAside && displayedCards.has('categories') && site.modules.taxonomy
+  ? orderedCategoryTerms(site, publishedPosts).filter(([, count]) => count > 0).slice(0, 8)
+  : [];
+const updatedPosts = showAside && displayedCards.has('updated') && site.modules.posts
+  ? publishedPosts.toSorted((a, b) => Date.parse(b.meta.updatedAt) - Date.parse(a.meta.updatedAt)).slice(0, 5)
+  : [];
+const ads = site.aside.ads;
+const secondaryAd = (custom || (isHome && site.aside.homeColumns === '3')) && ads?.[otherSide]?.enabled !== false && ads?.[otherSide];
+const asides = [
+  { side, cards: primaryCards, secondary: false, idSuffix: '' },
+  ...(secondaryCards.length || secondaryAd ? [{ side: otherSide, cards: secondaryCards, secondary: true, idSuffix: '-secondary' }] : []),
+];
+const recentCommentDate = new Intl.DateTimeFormat('zh-CN', { timeZone: site.timezone, dateStyle: 'long' });
+const randomPostHref = `/api/random-post?${new URLSearchParams({ from: (Astro.locals.permalinkPath ?? Astro.url.pathname).replace(/\/$/u, '') })}`;
+
+const tagCounts = new Map<string, number>();
+if (showAside && displayedCards.has('tags') && visibleWith(site.aside.showTags) && site.modules.posts) {
+  for (const p of publishedPosts) {
+    for (const t of p.meta.tags ?? []) {
+      tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+    }
+  }
+}
+const topTags = Array.from(tagCounts.entries())
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .slice(0, site.aside.maxTags);
+
+const latestPosts =
+  showAside && displayedCards.has('posts') && visibleWith(site.aside.showLatestPosts) ? publishedPosts.slice(0, site.aside.latestPostsCount) : [];
+const asideMomentsCount = site.home.momentsCount > 0 ? site.home.momentsCount : 3;
+const recentMoments = showAside && displayedCards.has('moments') && visibleWith(site.aside.showMoments) ? publishedMoments.slice(0, asideMomentsCount) : [];
+const canCountTaxonomy = site.modules.taxonomy && site.modules.posts;
+const authorStatRows = {
+  posts: site.modules.posts && { label: '文章', count: publishedPosts.length, href: postListPath(site) },
+  moments: site.modules.moments && { label: '动态', count: publishedMoments.length, href: sectionPath(site, 'journals') },
+  pages: site.modules.pages && { label: '页面', count: publishedPages.length, href: '' },
+  categories: canCountTaxonomy && { label: '分类', count: orderedCategoryTerms(site, publishedPosts).filter(([, count]) => count > 0).length, href: sectionPath(site, 'categories') },
+  tags: canCountTaxonomy && { label: '标签', count: new Set(publishedPosts.flatMap(post => post.meta.tags ?? [])).size, href: sectionPath(site, 'tags') },
+};
+const authorStats = site.aside.authorStats.map(key => authorStatRows[key]).filter(row => row !== false && row !== undefined);
+const authorName = site.aside.authorName || site.profile.name || site.title;
+const authorBio = site.aside.authorBio || site.profile.bio || site.slogan;
+const authorAvatar = site.siteLogo ? '/logo' : site.aside.authorAvatar || site.profile.avatar;
+const greetingLinks = site.modules.links ? site.links.filter(({ status }) => status === 'approved').map(({ url, title }) => [normalizeHost(url), title]) : [];
+
+const email = site.social.email || (site.profile.showEmail ? site.profile.email : '');
+const socialLinks = [
+  ...(email ? [{ key: 'email' as const, label: '邮箱', href: `mailto:${email}` }] : []),
+  ...SOCIAL_URL_CHANNELS.flatMap(({ key, label }) => site.social[key] ? [{ key, label, href: site.social[key] }] : []),
+  ...(site.profile.website ? [{ key: 'website' as const, label: '个人网站', href: site.profile.website }] : []),
+];
+
+const headerClasses = [
+  'aria-header',
+  !site.navbar.sticky ? 'is-static' : '',
+  !site.navbar.glass ? 'is-solid' : '',
+  `is-align-${site.navbar.menuAlign}`,
+]
+  .filter(Boolean)
+  .join(' ');
+const showBrand = site.navbar.showLogo || site.navbar.showTitle;
+const rawLogoHref = site.navbar.logoHref.trim();
+const brandNoLink = rawLogoHref === '#';
+const brandHref = rawLogoHref || '/';
+const brandExternal = !brandNoLink && /^https?:\/\//iu.test(brandHref);
+const showSearch = site.modules.search && site.navbar.showSearch;
+
+const footerDescription = authorBio || site.description;
+const footerLine = site.footer.directory.enabled && site.footer.text.trim() === footerDescription.trim()
+  ? '' : site.footer.text;
+const footerBadge = site.footer.foreverBlog;
+const footerLinksHtml = renderFooterLinks(site.footer.linkHtml);
+const footerRuntime = site.footer.showRuntime ? createSiteRuntimeClock(site.footer.startDate, site.timezone)?.() : undefined;
+const currentYear = new Intl.DateTimeFormat('en-US', { timeZone: site.timezone, year: 'numeric' }).format(Date.now());
+const startYear = site.footer.startDate.slice(0, 4);
+const copyrightYears = Number(startYear) > 0 && Number(startYear) < Number(currentYear) ? `${startYear}-${currentYear}` : currentYear;
+const showFooterRss = site.footer.showRss && Boolean(site.modules.rss);
+const showFooterSitemap = site.footer.showSitemap && Boolean(site.modules.seo);
+const showFooterBadges = site.footer.showTrafficBadges && Boolean(footerStats);
+const showFooterRight = showFooterRss || showFooterSitemap || showFooterBadges;
+const policeCode = site.footer.police.replace(/\D+/gu, '');
+const noticeHtml = site.notice ? renderNoticeHtml(site.notice) : '';
+const siteStatsRows = showAside && displayedCards.has('stats')
+  ? buildSiteStatsRows({
+      site: custom ? { ...site, aside: { ...site.aside, showSiteStatsCard: true } } : site,
+      publishedPosts,
+      publishedMoments,
+      publishedPages,
+      footerStats,
+    })
+  : [];
+---
+{site.appearance.enableProgressBar && <div class="aria-progress-bar" id="aria-progress-bar" aria-hidden="true"></div>}
+
+<header class={headerClasses} style={`--aria-logo-radius:${site.navbar.logoRadius};`}>
+  <div class="aria-header-frame">
+  <div class="aria-header-inner">
+    {showBrand && (
+      <div class="aria-header-brand">
+        {brandNoLink ? (
+          <span class="brand is-static-brand">
+            {site.navbar.showLogo && (
+              site.logo || site.logoDark ? (
+                <SiteLogo {site} />
+              ) : (
+                <span class="brand-dot" aria-hidden="true"></span>
+              )
+            )}
+            {site.navbar.showTitle && <span>{site.title}</span>}
+          </span>
+        ) : (
+          <a
+            class="brand"
+            href={brandHref}
+            target={brandExternal ? '_blank' : undefined}
+            rel={brandExternal ? 'noopener noreferrer' : undefined}
+          >
+            {site.navbar.showLogo && (
+              site.logo || site.logoDark ? (
+                <SiteLogo {site} />
+              ) : (
+                <span class="brand-dot" aria-hidden="true"></span>
+              )
+            )}
+            {site.navbar.showTitle && <span>{site.title}</span>}
+          </a>
+        )}
+        {site.navbar.menuAlign === 'left' && nav.length > 0 && <span class="aria-brand-sep" aria-hidden="true"></span>}
+      </div>
+    )}
+
+    <div class="aria-header-nav">
+      <SiteMenu
+        items={nav}
+        showIcons={site.navbar.showMenuIcons}
+        iconHoverAnim={site.navbar.menuIconHoverAnim}
+        activeTextShadow={site.navbar.activeTextShadow}
+      />
+    </div>
+
+    <div class="aria-header-actions">
+      <ModuleSlot name="header:actions" site={site} />
+      {showSearch && site.navbar.searchStyle === 'pill' && (
+        <>
+          <form class="aria-search-pill" action="/search" method="get" role="search">
+            <input
+              type="search"
+              name="q"
+              maxlength="100"
+              placeholder="请输入关键字..."
+              aria-label="站内搜索"
+              required
+            />
+            <button type="submit" aria-label="搜索" title="搜索 (Ctrl/⌘ + K)">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" width="15" height="15" aria-hidden="true">
+                <circle cx="9" cy="9" r="5.2" />
+                <path d="m13.2 13.2 3.3 3.3" stroke-linecap="round" />
+              </svg>
+            </button>
+          </form>
+          <button type="button" class="aria-tool-btn aria-search-mobile-btn" data-search-open aria-label="站内搜索 (Ctrl/⌘ + K)" title="站内搜索 (Ctrl/⌘ + K)">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" width="16" height="16" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.2" />
+              <path d="m13.2 13.2 3.3 3.3" stroke-linecap="round" />
+            </svg>
+          </button>
+        </>
+      )}
+      {showSearch && site.navbar.searchStyle === 'icon' && (
+        <button type="button" class="aria-tool-btn" data-search-open aria-label="站内搜索 (Ctrl/⌘ + K)" title="站内搜索 (Ctrl/⌘ + K)">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" width="16" height="16" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.2" />
+            <path d="m13.2 13.2 3.3 3.3" stroke-linecap="round" />
+          </svg>
+        </button>
+      )}
+      {site.navbar.showTravellings && (
+        <a class="aria-tool-btn" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener noreferrer" title="开往" aria-label="开往">
+          <AwesomeIcon name="train-subway" />
+        </a>
+      )}
+      {site.navbar.showForeverBlog && (
+        <a class="aria-tool-btn" href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener noreferrer" title="十年之约" aria-label="十年之约">
+          <AwesomeIcon name="hourglass-half" />
+        </a>
+      )}
+      {showRandomPost && <a class="aria-tool-btn" href={randomPostHref} title="随机文章" aria-label="随机文章">
+        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="3" width="14" height="14" rx="3" />
+          <path d="M7 7h.01M13 7h.01M10 10h.01M7 13h.01M13 13h.01" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </a>}
+      <AriaModeMenu placement="header" />
+      {showAdminShortcut && <a class="aria-tool-btn" href="/admin" title="进入写作后台" aria-label="进入写作后台">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16" aria-hidden="true">
+          <path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5Z" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>}
+    </div>
+  </div>
+  </div>
+</header>
+
+<div class="aria-content-frame">
+<div class:list={['aria-container', (secondaryCards.length > 0 || secondaryAd) && 'has-secondary-aside']} data-sidebar-primary={side}>
+  {isArticle && toc.length > 0 && <aside class="aria-focus-toc" aria-label="文章目录"><SidebarToc {toc} /></aside>}
+  <main class:list={['aria-main', isHome && 'is-home']}>
+    <slot />
+    <div class="aria-page-skeleton" data-aria-page-skeleton hidden aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </main>
+
+  {showAside && asides.map(({ side, cards, secondary, idSuffix }) => (
+    <aside class:list={['aria-aside', secondary && 'aria-aside-secondary']} data-sidebar-side={side}
+      aria-label={custom || site.aside.columns ? (side === 'left' ? '左侧栏' : '右侧栏') : secondary ? '首页补充侧栏' : '侧边栏'}>
+      {sidebarGroups(cards).map(({ className, ids }) => (
+        <div class={className}>
+          {ids.map(card => (
+            <>
+              {card === 'toc' && toc.length > 0 && <SidebarToc {toc} />}
+              {card === 'author' && (
+                <section class="aside-card aria-author-card">
+                  <div class="author-banner" aria-hidden="true">
+                    {site.aside.authorBanner && <CoverImage src={site.aside.authorBanner} />}
+                  </div>
+                  <div class="author-profile">
+                    <div class={`author-avatar ${site.aside.avatarShape === 'rounded' ? 'is-rounded' : ''}`}
+                      style={{ backgroundColor: site.aside.authorAvatarBackground }} aria-hidden="true">
+                      <CoverImage src={authorAvatar} />
+                    </div>
+                    <h2 class="author-name">{authorName}</h2>
+                    {authorBio && <p class="author-slogan">{authorBio}</p>}
+                    {!showAdminShortcut && (
+                      <>
+                        <p class="author-greeting">
+                          <span data-author-greeting data-friends={JSON.stringify(greetingLinks)}
+                            data-site-host={normalizeHost(site.url)}>欢迎来坐坐</span>
+                        </p>
+                      </>
+                    )}
+                    {socialLinks.length > 0 && (
+                      <div class="author-social">
+                        {socialLinks.map((s) => (
+                          <a
+                            href={s.href}
+                            target={s.href.startsWith('mailto:') ? undefined : '_blank'}
+                            rel={s.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                          >
+                            <SocialIcon name={s.key} />{s.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                    {site.aside.showStats && authorStats.length > 0 && (
+                      <div class="author-stats" style={'--aria-author-stats-count:' + authorStats.length}>
+                        {authorStats.map(({ label, count, href }) => {
+                          const Stat = href ? 'a' : 'div';
+                          return <Stat class="author-stat-item" href={href || undefined}>
+                            <span class="author-stat-num">{count}</span>
+                            <span class="author-stat-label">{label}</span>
+                          </Stat>;
+                        })}
+                      </div>
+                    )}
+                  </div>
+                </section>
+              )}
+              {card === 'notice' && visibleWith(site.aside.showNotice) && noticeHtml && (
+                <section class="aside-card">
+                  <div class="aside-card-head">网站公告</div>
+                  <div class="aside-card-body aside-notice prose" set:html={noticeHtml} />
+                </section>
+              )}
+              {card === 'posts' && latestPosts.length > 0 && (
+                <section class="aside-card">
+                  <div class="aside-card-head">最新文章</div>
+                  <div class="aside-card-body">
+                    <div class="aside-post-list">
+                      {latestPosts.map((p) => (
+                        <a class="aside-post-item" href={contentPath(p, site)}>
+                          <span class="aside-post-title">{p.meta.title}</span>
+                          <span class="aside-moment-time">{formatDate(p.meta.publishedAt, site.timezone)}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              )}
+              {card === 'moments' && recentMoments.length > 0 && (
+                <section class="aside-card">
+                  <div class="aside-card-head">
+                    <span>最近动态</span>
+                    <a class="aside-head-more" href={sectionPath(site, 'journals')}>全部 →</a>
+                  </div>
+                  <div class="aside-card-body">
+                    <div class="aside-moment-list">
+                      {recentMoments.map((m) => (
+                        <a class="aside-moment-item" href={`/moments/${m.id}`}>
+                          <span>{excerpt(m.body, 64)}</span>
+                          <span class="aside-moment-time">{formatDate(m.meta.publishedAt, site.timezone)}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              )}
+              {card === 'comments' && recentComments.length > 0 && (
+                <section class="aside-card" aria-labelledby={`aside-recent-comments-title${idSuffix}`}>
+                  <h2 class="aside-card-head aside-recent-comments-title" id={`aside-recent-comments-title${idSuffix}`}>最新评论</h2>
+                  <div class="aside-card-body">
+                    <ul class:list={['aside-comment-list', site.aside.recentCommentAvatarShape === 'circle' && 'is-circle']}>
+                      {recentComments.map(({ author, createdAt, excerpt, targetTitle, href, avatar, badges }) => (
+                        <li>
+                          <a class="aside-comment" {href}>
+                            <span class="aside-comment-head">
+                              <img src={avatar.src} alt="" width="30" height="30" loading="lazy" decoding="async"
+                                referrerpolicy="no-referrer" data-comment-avatar data-fallback-src={avatar.fallback} />
+                              <span class="aside-comment-identity">
+                                <strong class="aside-comment-author">{author}</strong>
+                                <CommentBadges {badges} compact />
+                              </span>
+                              <time datetime={createdAt}>{recentCommentDate.format(new Date(createdAt))}</time>
+                            </span>
+                            <span class="aside-comment-bubble">
+                              <span class="aside-comment-excerpt">{excerpt}</span>
+                            </span>
+                            <span class="aside-comment-source">
+                              <span>评论于</span>
+                              <span class="aside-comment-source-title" title={targetTitle}>{targetTitle}</span>
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              )}
+              {card === 'updates' && asideHeatmap && (
+                <section class="aside-card">
+                  <div class="aside-card-head">
+                    <span>写作活跃度</span>
+                    {site.modules.archives && <a class="aside-head-more" href={sectionPath(site, 'archives')}>全年 →</a>}
+                  </div>
+                  <div class="aside-card-body">
+                    <ActivityHeatmap data={asideHeatmap} mode="updates" variant="aside" />
+                  </div>
+                </section>
+              )}
+              {card === 'visits' && asideHeatmap && asideHeatmap.visits !== null && (
+                <section class="aside-card">
+                  <div class="aside-card-head">
+                    <span>访问热度</span>
+                    {site.modules.archives && <a class="aside-head-more" href={sectionPath(site, 'archives')}>全年 →</a>}
+                  </div>
+                  <div class="aside-card-body">
+                    <ActivityHeatmap data={asideHeatmap} mode="visits" variant="aside" />
+                  </div>
+                </section>
+              )}
+              {card === 'qrcode' && visibleWith(site.aside.showQrcode) && site.aside.qrcodeImage && (
+                <section class="aside-card" data-aside-low-priority>
+                  <div class="aside-card-head">{site.aside.qrcodeTitle}</div>
+                  <div class="aside-card-body aside-qrcode">
+                    <img src={site.aside.qrcodeImage} alt={site.aside.qrcodeTitle} loading="lazy" />
+                    {site.aside.qrcodeDesc && <p class="muted">{site.aside.qrcodeDesc}</p>}
+                  </div>
+                </section>
+              )}
+              {card === 'stats' && siteStatsRows.length > 0 && <SiteStatsCard title={site.aside.siteStatsTitle} rows={siteStatsRows} />}
+              {card === 'countdown' && visibleWith(site.aside.showLifeCountdown) && (
+                <section class="aside-card" data-aside-low-priority>
+                  <div class="aside-card-head">人生倒计时</div>
+                  <div class="aside-card-body life-list" data-aria-life-list></div>
+                </section>
+              )}
+              {card === 'popular' && popularPosts.length > 0 && (
+                <section class="aside-card" aria-labelledby={`aside-popular-title${idSuffix}`}>
+                  <h2 class="aside-card-head" id={`aside-popular-title${idSuffix}`}>热门文章</h2>
+                  <ol class="aside-card-body aside-post-list aside-popular-list">
+                    {popularPosts.map(({ title, href, views }) => <li>
+                      <a class="aside-post-item" {href}>
+                        <span class="aside-post-title">{title}</span>
+                        <span class="aside-moment-time">{views.toLocaleString('zh-CN')} 次</span>
+                      </a>
+                    </li>)}
+                  </ol>
+                </section>
+              )}
+
+              {card === 'tags' && topTags.length > 0 && (
+                <section class="aside-card">
+                  <div class="aside-card-head">标签云</div>
+                  <div class="aside-card-body">
+                    <div class="tag-cloud">
+                      {topTags.map(([tag, count]) => (
+                        <a href={site.modules.taxonomy ? taxonomyPath(site, 'tags', tag) : `${postListPath(site)}?tag=${encodeURIComponent(tag)}`}>
+                          <span>#{tag}</span>
+                          <span class="tag-cloud-count">{count}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              )}
+              {card === 'categories' && sideCategories.length > 0 && <section class="aside-card">
+                <h2 class="aside-card-head">分类目录</h2>
+                <div class="aside-card-body aside-post-list">
+                  {sideCategories.map(([name, count]) => <a class="aside-post-item" href={taxonomyPath(site, 'categories', name)}>
+                    <span class="aside-post-title">{name}</span>
+                    <span class="aside-moment-time">{count} 篇</span>
+                  </a>)}
+                </div>
+              </section>}
+              {card === 'updated' && updatedPosts.length > 0 && <section class="aside-card">
+                <h2 class="aside-card-head">最近更新</h2>
+                <div class="aside-card-body aside-post-list">
+                  {updatedPosts.map((post) => <a class="aside-post-item" href={contentPath(post, site)}>
+                    <span class="aside-post-title">{post.meta.title}</span>
+                    <span class="aside-moment-time">{formatDate(post.meta.updatedAt, site.timezone)}</span>
+                  </a>)}
+                </div>
+              </section>}
+            </>
+          ))}
+        </div>
+      ))}
+      {ads?.[side] && ads[side]?.enabled !== false && <section class="aside-card aria-aside-ad">
+        <AdPlacement ad={ads[side]!} />
+      </section>}
+      {!custom && !secondary && toc.length > 0 && <SidebarToc {toc} legacy />}
+    </aside>
+  ))}
+  {showAside && !showAdminShortcut && displayedCards.has('author') && <script src="/author-greeting.js" defer is:inline></script>}
+</div>
+</div>
+
+<nav class="aria-float-actions" aria-label="快捷工具">
+  {!isHome && (
+    <a class="aria-float-btn" href="/" aria-label="首页" title="首页">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17" aria-hidden="true">
+        <path d="m2.5 9 7.5-6 7.5 6M4.5 8v8.5h4v-4h3v4h4V8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  )}
+  {isArticle && !Astro.locals.themePreview && commentsEnabled(site) && (
+    <a class="aria-float-btn aria-float-comments" href="#comments-title" aria-label="查看评论" title="查看评论">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17" aria-hidden="true">
+        <path d="M4.2 14.5 2.5 17l.6-3.4A6.5 6.5 0 1 1 10 16.5c-2.2 0-4.2-.8-5.8-2Z" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M7.3 9.8h.01M10 9.8h.01M12.7 9.8h.01" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </a>
+  )}
+  {isArticle && (
+    <button type="button" class="aria-float-btn" data-reading-focus aria-label="专注阅读" aria-pressed="false" title="专注阅读" hidden>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18" aria-hidden="true">
+        <path d="M3 7V3h4m6 0h4v4m0 6v4h-4m-6 0H3v-4M7 8h6m-6 4h6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  )}
+  <AriaModeMenu placement="float" />
+  {site.appearance.enableBackToTop && (
+    <button type="button" class="aria-float-btn is-hidden" data-aria-back-top aria-label="返回顶部" title="返回顶部">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17" aria-hidden="true">
+        <path d="M10 15V5M5.5 9.5L10 5l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  )}
+</nav>
+
+<footer class:list={['aria-footer', site.footer.fullWidth && 'is-full-width']}>
+  {site.footer.directory.enabled && <FooterDirectory {site} {footerLinks} {footerFriends} description={footerDescription} socialLinks={site.footer.directory.showSocial ? socialLinks : []} />}
+  <ModuleSlot name="footer" site={site} />
+  <div class="aria-footer-inner">
+    <div class="aria-footer-legal">
+      <p class="aria-footer-row">
+        <span class="aria-footer-copyright">© {copyrightYears} {site.profile.name || site.title}</span>
+        {site.footer.icp && <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{site.footer.icp}</a>}
+        {site.footer.moeIcp && <a href={'https://icp.gov.moe/' + site.footer.moeIcp + '.html'} target="_blank" rel="noopener noreferrer">萌ICP备{site.footer.moeIcp}号</a>}
+        {site.footer.police && (policeCode ? (
+          <a href={`https://beian.mps.gov.cn/#/query/webSearch?code=${encodeURIComponent(policeCode)}`} target="_blank" rel="noopener noreferrer">
+            {site.footer.police}
+          </a>
+        ) : <span>{site.footer.police}</span>)}
+      </p>
+      {(footerLinksHtml || site.footer.showPoweredBy) && <p class="aria-footer-row">
+        {site.footer.showPoweredBy && <span>Powered by <strong>Melos</strong><span class="aria-footer-sep" aria-hidden="true"> · </span>Theme by <strong>Aria</strong></span>}
+        {footerLinksHtml && <span class="aria-footer-extra-links" set:html={footerLinksHtml} />}
+      </p>}
+    </div>
+
+    {(showFooterRight || footerRuntime || footerLine || footerBadge.enabled) && <div class="aria-footer-status">
+      {(footerLine || footerBadge.enabled) && <p class="aria-footer-row aria-footer-personal">
+        {footerBadge.enabled && <a class="aria-footer-wormhole" href={footerBadge.href} target="_blank" rel="noopener noreferrer"
+          title="虫洞 · 随机访问十年之约成员博客" aria-label="十年之约虫洞">
+          <img class="is-day" src={footerBadge.dayImage} alt="" width="82" height="32" loading="lazy" />
+          <img class="is-night" src={footerBadge.nightImage} alt="" width="82" height="32" loading="lazy" />
+        </a>}
+        {footerLine && <span>{footerLine}</span>}
+      </p>}
+      {showFooterBadges && footerStats && (
+        <ul class="aria-footer-stats" aria-label="本地访问统计">
+          <li title="当前在线人数（5 分钟滑动窗口）">
+            <span class="aria-footer-live" aria-hidden="true"></span>
+            <span>当前在线</span>
+            <strong data-online-count>{footerStats.online}</strong>
+          </li>
+          <li title="本站历史累计访问次数"><span>历史访问</span><strong>{footerStats.total.toLocaleString('zh-CN')}</strong></li>
+          <li title="今日站点访问量"><span>今日访问</span><strong>{footerStats.today.toLocaleString('zh-CN')}</strong></li>
+          <li title="当前页面累计访问量"><span>本页访问</span><strong>{footerStats.page.toLocaleString('zh-CN')}</strong></li>
+        </ul>
+      )}
+      {(footerRuntime || showFooterRss || showFooterSitemap) && <div class="aria-footer-row aria-footer-utilities">
+        {footerRuntime && <p class="aria-footer-runtime">
+          <span>已运行</span>
+          <strong data-site-runtime={site.footer.startDate} data-timezone={site.timezone}>{footerRuntime}</strong>
+        </p>}
+        {(showFooterRss || showFooterSitemap) && <nav class="aria-footer-links" aria-label="站点订阅与地图">
+          {showFooterRss && <a href="/rss.xml">RSS</a>}
+          {showFooterSitemap && <a href="/sitemap.xml">站点地图</a>}
+        </nav>}
+      </div>}
+    </div>}
+  </div>
+</footer>
+<script src="/aria-theme.js" is:inline></script>
+{showAside && displayedCards.has('comments') && recentComments.length > 0 && <script src="/comments.js" defer is:inline></script>}

@@ -1,0 +1,146 @@
+---
+import { sidebarSides, sidebarWidgetLabels } from './sidebar';
+import { AdminIcon } from '@melos/admin';
+
+interface Props {
+  columns: Record<'left' | 'right', string[]>;
+  prefix: string;
+  labels?: Record<string, string>;
+}
+const { columns, prefix, labels = sidebarWidgetLabels() } = Astro.props;
+---
+<div class="sidebar-sort-columns">
+  {sidebarSides.map(side => {
+    const title = side === 'left' ? '左侧栏' : '右侧栏';
+    const enabled = columns[side].filter(id => Object.hasOwn(labels, id));
+    const ordered = [...enabled, ...Object.keys(labels).filter(id => !enabled.includes(id))];
+    return (
+      <section class="sidebar-sort-column" aria-labelledby={`${prefix}-title-${side}`}>
+        <h3 id={`${prefix}-title-${side}`}>{title}</h3>
+        <ul class="sidebar-sort-list" role="list" data-sidebar-sort={prefix === 'aside' ? side : `${prefix}-${side}`} aria-labelledby={`${prefix}-title-${side}`}>
+          {ordered.map(id => {
+            const label = labels[id];
+            return (
+              <li class="sidebar-sort-row" data-sidebar-card={id}>
+                <button type="button" class="ks-icon-btn sidebar-sort-handle" data-sidebar-handle hidden
+                  aria-label={`调整${title}的${label}顺序`} aria-describedby="sidebar-sort-help">
+                  <AdminIcon name="grip" />
+                </button>
+                <label class="sidebar-sort-toggle">
+                  <span>{label}</span>
+                  <input type="checkbox" role="switch" name={`${prefix}_${side}_cards`} value={id} checked={enabled.includes(id)} />
+                  <span class="sidebar-sort-state" aria-hidden="true"></span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+        <p class="sidebar-sort-announcement" role="status" data-sidebar-status></p>
+      </section>
+    );
+  })}
+</div>
+
+<style>
+  .sidebar-sort-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    margin: 12px 0 4px;
+  }
+  .sidebar-sort-column {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .sidebar-sort-column h3 {
+    margin: 0;
+    padding: 10px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-subtle, var(--surface));
+  }
+  .sidebar-sort-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sidebar-sort-row {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-sort-row:last-child { border-bottom: 0; }
+  .sidebar-sort-row:not(:has(input:checked)) { color: var(--muted); }
+  .sidebar-sort-row[data-sidebar-dragging] { background: var(--accent-soft); }
+  .sidebar-sort-handle {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: none;
+    margin-right: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--muted);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .sidebar-sort-handle[hidden] { display: none; }
+  .sidebar-sort-handle:disabled { visibility: hidden; }
+  .sidebar-sort-handle:hover { color: var(--fg); background: var(--accent-soft); }
+  .sidebar-sort-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  [data-sidebar-dragging] .sidebar-sort-handle { cursor: grabbing; }
+  .sidebar-sort-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-height: 42px;
+    padding-inline: 4px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .sidebar-sort-toggle input {
+    appearance: none;
+    margin: 0 0 0 auto;
+    width: 34px;
+    height: 20px;
+    flex: none;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--muted);
+    cursor: pointer;
+  }
+  .sidebar-sort-toggle input::before {
+    content: '';
+    display: block;
+    margin: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .sidebar-sort-toggle input:checked { background: var(--accent); border-color: var(--accent); }
+  .sidebar-sort-toggle input:checked::before { transform: translateX(14px); }
+  .sidebar-sort-toggle input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .sidebar-sort-state { min-width: 2em; font-size: 12px; }
+  .sidebar-sort-state::before { content: '关闭'; }
+  .sidebar-sort-toggle input:checked + .sidebar-sort-state::before { content: '开启'; }
+  .sidebar-sort-announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,220 @@
+---
+import { CoverImage } from '@melos/theme';
+
+interface Props {
+  items: { title: string; href: string; image: string }[];
+  interval: number;
+  variant: 'droplet' | 'cinema' | 'classic';
+  ratio: 'auto' | '3:1' | '5:2' | '2:1' | '16:9';
+  imageFit: 'cover' | 'contain';
+  defaultSrc: string;
+}
+const { items, interval, defaultSrc, variant, ratio, imageFit } = Astro.props;
+---
+{items.length > 0 && <section class:list={['home-feature', items.length > 1 && 'has-controls']} aria-label="精选文章" data-home-carousel data-interval={interval} data-variant={variant} data-ratio={ratio} data-image-fit={imageFit}>
+  <ul class="cover-track" aria-live="off">
+    {items.map((item, index) => <li><a class="cover-slide" href={item.href}>
+      <CoverImage src={item.image} {defaultSrc} class="cover-slide-image" loading={index === 0 ? 'eager' : 'lazy'} />
+      <strong>{item.title}</strong>
+    </a></li>)}
+  </ul>
+  {items.length > 1 && <div class="cover-controls" data-carousel-controls hidden>
+    {variant === 'classic' ? <span class="cover-count"><span data-carousel-current>1</span> / {items.length}</span> :
+      <div class="cover-dots" role="group" aria-label="选择轮播图片">
+        <span class="cover-dot-active" data-carousel-indicator aria-hidden="true"></span>
+        {items.map((item, index) => (
+          <button type="button" data-carousel-dot aria-label={`第 ${index + 1} 张，${item.title}`} aria-current={index === 0 ? 'true' : undefined} />
+        ))}
+      </div>}
+    {variant !== 'droplet' && <div class="cover-buttons">
+      <button type="button" data-carousel-prev aria-label="上一张" title="上一张">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4.5-5.5 5.5 5.5 5.5" /></svg>
+      </button>
+      <button type="button" data-carousel-next aria-label="下一张" title="下一张">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4.5 5.5 5.5-5.5 5.5" /></svg>
+      </button>
+    </div>}
+  </div>}
+  {items.length > 1 && <script src="/home-carousel.js" is:inline></script>}
+</section>}
+<style>
+.home-feature {
+  --cover-ratio: 5 / 2;
+  --cover-inset: clamp(12px, 2.5vw, 28px);
+  position: relative;
+  border: 1px solid var(--aria-line, var(--border, #cbd5e1));
+  border-radius: var(--aria-radius, 10px);
+  background: var(--aria-surface, var(--surface, Canvas));
+  box-shadow: var(--aria-shadow, none);
+  overflow: hidden;
+}
+:global(body:not(.theme-aria)) .home-feature { margin-block: 1rem; }
+.cover-track {
+  position: relative;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+}
+.home-feature[data-carousel-ready] .cover-track { scrollbar-width: none; }
+.cover-track li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.home-feature[data-variant='classic'] { --cover-ratio: 16 / 7; }
+.home-feature[data-variant='cinema'] { --cover-ratio: 2 / 1; }
+.home-feature[data-ratio='3:1'] { --cover-ratio: 3 / 1; }
+.home-feature[data-ratio='5:2'] { --cover-ratio: 5 / 2; }
+.home-feature[data-ratio='2:1'] { --cover-ratio: 2 / 1; }
+.home-feature[data-ratio='16:9'] { --cover-ratio: 16 / 9; }
+.cover-slide {
+  position: relative;
+  display: grid;
+  align-items: end;
+  width: 100%;
+  aspect-ratio: var(--cover-ratio);
+  min-height: 162px;
+  overflow: hidden;
+  color: #fff;
+  background: #181b23;
+}
+.home-feature:not([data-ratio='auto']) .cover-slide { min-height: 0; }
+.home-feature:not([data-variant='classic']).has-controls[data-carousel-ready] .cover-slide strong {
+  margin: var(--cover-inset);
+  margin-bottom: calc(var(--cover-inset) + 33px);
+  -webkit-line-clamp: 2;
+}
+.cover-slide :global(.cover-slide-image) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+.home-feature[data-image-fit='contain'] .cover-slide :global(.cover-slide-image) {
+  object-fit: contain;
+  object-position: center;
+}
+.cover-slide::after {
+  content: '';
+  position: absolute;
+  inset: 46% 0 0;
+  background: linear-gradient(transparent, rgb(15 17 22 / .52) 53%, rgb(15 17 22 / .88));
+  pointer-events: none;
+}
+.cover-slide strong {
+  position: relative;
+  z-index: 1;
+  margin: clamp(14px, 3vw, 24px);
+  color: #fff;
+  font-size: clamp(1rem, 2.3vw, 1.4rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cover-slide:hover { text-decoration: none; }
+.cover-slide:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+.cover-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-top: 1px solid var(--aria-line, var(--border, #cbd5e1));
+}
+.home-feature:not([data-variant='classic']) .cover-controls {
+  position: absolute;
+  inset: auto var(--cover-inset) calc(var(--cover-inset) - 4px);
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+}
+.cover-dots {
+  position: relative;
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+.cover-dots button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.cover-dots button::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / .52);
+}
+.cover-dots button:hover::before { background: #fff; }
+.cover-dots button:focus-visible,
+.home-feature:not([data-variant='classic']) .cover-buttons button:focus-visible { outline: 2px solid white; outline-offset: 1px; }
+.cover-dot-active {
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  width: 16px;
+  height: 7px;
+  translate: 0 -50%;
+  border-radius: 99px;
+  background: #fff;
+  pointer-events: none;
+}
+.home-feature:not([data-variant='classic']) .cover-buttons button {
+  pointer-events: auto;
+  color: #fff;
+  background: rgb(0 0 0 / .4);
+  border: 1px solid rgb(255 255 255 / .34);
+  border-radius: 50%;
+}
+.home-feature:not([data-variant='classic']) .cover-buttons button:hover { background: rgb(0 0 0 / .7); }
+.home-feature[data-variant='cinema'] .cover-controls { position: static; justify-content: center; }
+.home-feature[data-variant='cinema'] .cover-dots {
+  position: absolute;
+  inset: auto auto calc(var(--cover-inset) - 4px) 50%;
+  translate: -50% 0;
+}
+.home-feature[data-variant='cinema'] .cover-buttons button { position: absolute; }
+.home-feature[data-variant='cinema'] [data-carousel-prev] { inset: calc(50% - 17px) auto auto var(--cover-inset); }
+.home-feature[data-variant='cinema'] [data-carousel-next] { inset: calc(50% - 17px) var(--cover-inset) auto auto; }
+@media (max-width: 640px) {
+  .home-feature[data-ratio='auto'] { --cover-ratio: 2 / 1; }
+  .home-feature[data-ratio='auto'][data-variant='cinema'] { --cover-ratio: 16 / 9; }
+  .home-feature[data-ratio='3:1'] .cover-slide strong { -webkit-line-clamp: 1; }
+  .home-feature[data-variant='cinema'] .cover-dots { left: var(--cover-inset); translate: none; }
+}
+.cover-count { color: var(--aria-routine, var(--muted, inherit)); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.cover-buttons { display: flex; gap: 6px; }
+.cover-buttons button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--aria-title, var(--fg, inherit));
+  background: var(--aria-surface, var(--surface, Canvas));
+  border: 1px solid var(--aria-line, var(--border, #cbd5e1));
+  border-radius: var(--aria-radius-sm, 6px);
+  cursor: pointer;
+}
+.cover-buttons button:hover { background: var(--aria-sub-bg, rgba(127, 127, 127, 0.12)); border-color: var(--aria-theme, var(--accent, currentColor)); }
+.cover-buttons button:focus-visible { outline: 2px solid var(--aria-theme, var(--accent, currentColor)); outline-offset: 2px; }
+.cover-buttons svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+</style>

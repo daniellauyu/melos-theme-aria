@@ -1,0 +1,11 @@
+{
+  "name": "melos-theme-aria",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "install:local": "node ../melos/scripts/install-aria.mjs .",
+    "dev": "node ../melos/scripts/install-aria.mjs . --watch"
+  }
+}

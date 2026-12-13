@@ -1,0 +1,42 @@
+name: Aria
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+  integration:
+    if: github.event_name == 'workflow_dispatch' && vars.MELOS_REPOSITORY != ''
+    needs: standalone
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: melos
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: melos-theme-aria
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.MELOS_REPOSITORY }}
+          path: melos
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run theme:install
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:integration
