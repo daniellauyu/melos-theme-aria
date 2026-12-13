@@ -12,7 +12,7 @@ import SocialIcon from './SocialIcon.astro';
 import AriaModeMenu from './AriaModeMenu.astro';
 
 const { site, nav, toc, showAside, publishedPosts, publishedMoments, publishedPages, asideHeatmap, footerStats } = Astro.props;
-const { showAdminShortcut, showRandomPost, isArticle, isHome } = Astro.props;
+const { showAdminShortcut, adminEntry, showRandomPost, isArticle, isHome } = Astro.props;
 const { recentComments } = Astro.props;
 const { popularPosts = [] } = Astro.props;
 const { footerLinks, footerFriends } = Astro.props;
@@ -212,7 +212,7 @@ const siteStatsRows = showAside && displayedCards.has('stats')
         </svg>
       </a>}
       <AriaModeMenu placement="header" />
-      {showAdminShortcut && <a class="aria-tool-btn" href="/admin" title="进入写作后台" aria-label="进入写作后台">
+      {showAdminShortcut && adminEntry && <a class="aria-tool-btn" href={adminEntry} title="进入写作后台" aria-label="进入写作后台">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16" aria-hidden="true">
           <path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5Z" stroke-linecap="round" stroke-linejoin="round" />
         </svg>

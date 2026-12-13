@@ -2,6 +2,10 @@
 
 All notable changes to `melos-theme-aria` will be documented in this file.
 
+## Unreleased
+
+- Use the current Melos admin entry for the signed-in writing shortcut, theme settings links, and branding uploads.
+
 ## [0.1.0] - Unreleased
 
 ### Added

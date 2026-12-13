@@ -23,7 +23,7 @@ node scripts/install-theme.mjs /path/to/melos-theme-aria-v0.1.0
 node scripts/install-theme.mjs --remove aria
 ```
 
-After installing or upgrading, rebuild Melos (`npm run build`) and switch to **Aria** in `/admin/theme`.
+After installing or upgrading, rebuild Melos (`npm run build`) and switch to **Aria** under **Theme settings** in the Melos admin console. If your Melos installation uses a generated admin URL, open the URL saved during setup.
 
 ## Local Joint Development & Tests
 
@@ -37,7 +37,7 @@ npm run dev
 
 ## Configuration Sharing
 
-Aria supports exporting and importing display-only JSON settings in `/admin/theme?theme=aria` (colors, layout presets, appearance toggles, and typography values — excluding personal data and secrets).
+Aria supports exporting and importing display-only JSON settings under **Theme settings → Aria → Advanced settings** (colors, layout presets, appearance toggles, and typography values — excluding personal data and secrets).
 
 ## Chinese Documentation
 

@@ -1,7 +1,7 @@
 ---
 import { sidebarColumns, sidebarPageLabels, sidebarPages, sidebarWidgetLabels } from './sidebar';
 import SidebarEditor from './SidebarEditor.astro';
-import { AdminIcon, DisplayModePicker, ThemePreviewButton, SITE_STATS_OPTIONS, SOCIAL_URL_CHANNELS, type SettingsProps as Props } from '@melos/admin';
+import { adminHref, AdminIcon, DisplayModePicker, ThemePreviewButton, SITE_STATS_OPTIONS, SOCIAL_URL_CHANNELS, type SettingsProps as Props } from '@melos/admin';
 import { formString } from '@melos/settings';
 
 const { site, activeTab, csrf, categorySuggestions, submitted: footerForm } = Astro.props;
@@ -386,7 +386,7 @@ const accentPresets = [
     </div>
     <div class="card-section">
       <h2>页脚信息与展示开关</h2>
-      <p class="muted">ICP 备案号、公网安备号与自定义文案可在 <a href="/admin/settings?tab=general">博客设置 → 常规设置</a> 中维护。</p>
+      <p class="muted">ICP 备案号、公网安备号与自定义文案可在 <a href={adminHref(Astro.locals, '/admin/settings?tab=general')}>博客设置 → 常规设置</a> 中维护。</p>
       <div class="field-grid">
         <div class="field">
           <label for="footer_startDate">建站起始日期</label>
@@ -557,7 +557,7 @@ const accentPresets = [
     <div class="card-section" data-fc-editor data-default-banner={site.home.defaultThumb || '/melos-brand/cover-placeholder.svg'}>
       <h2>推荐分类 / 专题介绍</h2>
       <p class="hint" style="margin-top:0;">
-        在首页文章列表上方展示带背景 Banner 的分类/专题卡片网格（如「推荐分类」「精品分类」「专题介绍」）。背景图留空时自动沿用 <a href="/admin/categories">分类目录</a> 封面、该分类最新文章封面或站点默认缩略图。
+        在首页文章列表上方展示带背景 Banner 的分类/专题卡片网格（如「推荐分类」「精品分类」「专题介绍」）。背景图留空时自动沿用 <a href={adminHref(Astro.locals, '/admin/categories')}>分类目录</a> 封面、该分类最新文章封面或站点默认缩略图。
       </p>
 
       <div class="field">
@@ -1160,7 +1160,7 @@ const accentPresets = [
       </div>
     </form>
     {searchImages.map(({ key }) => (
-      <form id={'upload-' + key} method="post" enctype="multipart/form-data" action={'/admin/brand-upload?kind=' + key}>
+      <form id={'upload-' + key} method="post" enctype="multipart/form-data" action={adminHref(Astro.locals, '/admin/brand-upload?kind=' + key)}>
         <input type="hidden" name="csrf" value={csrf} />
       </form>
     ))}
