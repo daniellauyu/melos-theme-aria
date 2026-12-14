@@ -15,7 +15,7 @@ const { site, nav, toc, showAside, publishedPosts, publishedMoments, publishedPa
 const { showAdminShortcut, adminEntry, showRandomPost, isArticle, isHome } = Astro.props;
 const { recentComments } = Astro.props;
 const { popularPosts = [] } = Astro.props;
-const { footerLinks, footerFriends } = Astro.props;
+const { footerLinks, footerFriends, themeAssetUrl } = Astro.props;
 const { primary: side, secondary: otherSide, primaryCards, secondaryCards, custom } = sidebarLayout(site.aside, Astro.props.page);
 const visibleWith = (legacy: boolean) => Boolean(custom) || legacy;
 const displayedCards = new Set([...primaryCards, ...secondaryCards]);
@@ -545,5 +545,5 @@ const siteStatsRows = showAside && displayedCards.has('stats')
     </div>}
   </div>
 </footer>
-<script src="/aria-theme.js" is:inline></script>
+<script src={themeAssetUrl ? themeAssetUrl('aria-theme.js') : '/aria-theme.js'} is:inline></script>
 {showAside && displayedCards.has('comments') && recentComments.length > 0 && <script src="/comments.js" defer is:inline></script>}
