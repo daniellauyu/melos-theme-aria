@@ -290,7 +290,7 @@ const siteStatsRows = showAside && displayedCards.has('stats')
               {card === 'notice' && visibleWith(site.aside.showNotice) && noticeHtml && (
                 <section class="aside-card">
                   <div class="aside-card-head">网站公告</div>
-                  <div class="aside-card-body aside-notice prose" set:html={noticeHtml} />
+                  <div class="aside-card-body aside-notice prose" data-analytics-card="announcement" data-analytics-path="/" set:html={noticeHtml} />
                 </section>
               )}
               {card === 'posts' && latestPosts.length > 0 && (

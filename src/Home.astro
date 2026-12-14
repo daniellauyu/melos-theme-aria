@@ -12,7 +12,7 @@ const bio = site.aside.authorBio || site.profile.bio || site.slogan;
   {site.notice && (!site.aside.showNotice || !homeSidebar(site.aside)) && (
     <div class="aria-notice" role="status">
       <span class="aria-notice-tag">公告</span>
-      <div class="aria-notice-body" set:html={renderNoticeHtml(site.notice)} />
+      <div class="aria-notice-body" data-analytics-card="announcement" data-analytics-path="/" set:html={renderNoticeHtml(site.notice)} />
     </div>
   )}
   {singleColumn && (author || bio) ? <header class="aria-home-intro">
