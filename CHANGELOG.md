@@ -2,6 +2,12 @@
 
 All notable changes to `melos-theme-aria` will be documented in this file.
 
+## [0.1.5] - 2026-12-14
+
+### Changed
+
+- Linked footer `Melos` and `Aria` attributions to their GitHub repositories.
+
 ## [0.1.4] - 2026-12-14
 
 ### Added

@@ -506,7 +506,7 @@ const siteStatsRows = showAside && displayedCards.has('stats')
         ) : <span>{site.footer.police}</span>)}
       </p>
       {(footerLinksHtml || site.footer.showPoweredBy) && <p class="aria-footer-row">
-        {site.footer.showPoweredBy && <span>Powered by <strong>Melos</strong><span class="aria-footer-sep" aria-hidden="true"> · </span>Theme by <strong>Aria</strong></span>}
+        {site.footer.showPoweredBy && <span>Powered by <a href="https://github.com/daniellauyu/melos" target="_blank" rel="noopener noreferrer"><strong>Melos</strong></a><span class="aria-footer-sep" aria-hidden="true"> · </span>Theme by <a href="https://github.com/daniellauyu/melos-theme-aria" target="_blank" rel="noopener noreferrer"><strong>Aria</strong></a></span>}
         {footerLinksHtml && <span class="aria-footer-extra-links" set:html={footerLinksHtml} />}
       </p>}
     </div>

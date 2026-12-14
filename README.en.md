@@ -6,6 +6,7 @@ Aria is a magazine-style flagship source theme for [Melos](https://github.com/da
 
 | Aria Version | Theme API Version | Compatible Melos Version |
 | --- | :---: | --- |
+| `0.1.5` | `1` | `>= 0.1.22` |
 | `0.1.4` | `1` | `>= 0.1.22` |
 | `0.1.3` | `1` | `>= 0.1.22` |
 | `0.1.2` | `1` | `>= 0.1.21` |
