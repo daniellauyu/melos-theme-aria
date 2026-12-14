@@ -975,7 +975,7 @@ const accentPresets = [
             />
             <span>
               {opt.label}
-              <span class="check-desc">{opt.desc}</span>
+              <span class="check-desc">{opt.key === 'runtime' ? '按建站日期显示完整周年和天数' : opt.desc}</span>
             </span>
           </label>
         ))}

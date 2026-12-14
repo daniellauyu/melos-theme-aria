@@ -34,7 +34,8 @@
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       var link = event.target instanceof Element && event.target.closest('a[href]');
       if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
-      var target = new URL(link.href);
+      var target;
+      try { target = new URL(link.href); } catch (_) { return; }
       if (target.origin !== location.origin || /^\/(?:api|admin)(?:\/|$)/.test(target.pathname)
           || (target.pathname === location.pathname && target.search === location.search)) return;
       clearPageSkeleton();
@@ -264,6 +265,10 @@
   if (body && body.getAttribute('data-link-blank') === '1') {
     document.querySelectorAll('.prose a[href^="http://"], .prose a[href^="https://"]').forEach(function (a) {
       a.setAttribute('target', '_blank');
+      var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+      if (rel.indexOf('noopener') === -1) rel.push('noopener');
+      if (rel.indexOf('noreferrer') === -1) rel.push('noreferrer');
+      a.setAttribute('rel', rel.join(' '));
     });
   }
 
@@ -381,7 +386,7 @@
     });
     document.addEventListener('keydown', function (event) {
       if (event.key !== 'Escape' || event.defaultPrevented || !body.classList.contains('aria-reading-focus')) return;
-      if (document.querySelector('dialog[open]') || event.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (document.querySelector('dialog[open]') || (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]'))) return;
       setFocusMode(false);
     });
   }

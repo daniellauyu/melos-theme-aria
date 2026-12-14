@@ -1,7 +1,7 @@
 {
   "id": "aria",
   "name": "Aria · 咏叹",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "themeApiVersion": 1,
   "engine": "melos",
   "entry": "src/Shell.astro",
@@ -108,6 +108,6 @@
     }
   ],
   "melosVersion": {
-    "min": "0.1.18"
+    "min": "0.1.22"
   }
 }

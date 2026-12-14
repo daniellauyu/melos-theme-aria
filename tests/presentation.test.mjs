@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { it } from 'node:test';
 import { presentation } from '../src/presentation.ts';
 
-const { settings } = JSON.parse(readFileSync('theme.json', 'utf8'));
+const { settings } = JSON.parse(readFileSync(new URL('../theme.json', import.meta.url), 'utf8'));
 const fields = Object.fromEntries(settings.find(tab => tab.id === 'reading').fields.map(f => [f.key, f.default]));
 const site = {
   aside: { enable: true, position: 'left' },

@@ -1,8 +1,18 @@
 {
   "name": "melos-theme-aria",
-  "version": "0.1.3",
+  "version": "0.1.4",
+  "license": "MIT",
   "type": "module",
   "private": true,
+  "description": "Aria: magazine-style flagship source theme for Melos",
+  "homepage": "https://github.com/daniellauyu/melos-theme-aria#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/daniellauyu/melos-theme-aria.git"
+  },
+  "bugs": {
+    "url": "https://github.com/daniellauyu/melos-theme-aria/issues"
+  },
   "scripts": {
     "test": "node --test",
     "install:local": "node ../melos/scripts/install-aria.mjs .",

@@ -20,7 +20,7 @@ const groups = Map.groupBy(footerLinks, (link) => link.group);
         <a class="directory-brand" href="/">
           <span class:list={['directory-mark', site.aside.avatarShape === 'rounded' && 'is-rounded']}
             style={{ backgroundColor: site.aside.authorAvatarBackground }} aria-hidden="true">
-            {logo ? <img src={logo} alt="" width="68" height="68" loading="lazy" /> : name[0]}
+            {logo ? <img src={logo} alt="" width="68" height="68" loading="lazy" /> : (Array.from(name)[0] ?? '')}
           </span>
           <span class="directory-brand-copy">
             <strong>{name}</strong>
@@ -28,7 +28,10 @@ const groups = Map.groupBy(footerLinks, (link) => link.group);
           </span>
         </a>
         {socialLinks.length > 0 && <ul class="directory-social" aria-label="社交链接">
-          {socialLinks.map(({ key, label, href }) => <li><a href={href}><SocialIcon name={key} />{label}</a></li>)}
+          {socialLinks.map(({ key, label, href }) => {
+            const external = !href.startsWith('mailto:') && !href.startsWith('/');
+            return <li><a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}><SocialIcon name={key} />{label}</a></li>;
+          })}
         </ul>}
       </div>
       {groups.size > 0 && <nav class="directory-groups" aria-label="页脚导航">

@@ -1377,6 +1377,16 @@ html[data-mode='dark'] .theme-aria .entry-thumb {
   background: var(--aria-sub-bg);
 }
 
+.theme-aria .site-stats-row:has([data-runtime-precision="day"]) {
+  flex-wrap: wrap;
+  row-gap: 2px;
+  white-space: nowrap;
+}
+
+.theme-aria .site-stats-row:has([data-runtime-precision="day"]) .site-stats-right {
+  margin-inline-start: auto;
+}
+
 .theme-aria .site-stats-row.is-link:hover .site-stats-label {
   color: var(--aria-theme);
 }

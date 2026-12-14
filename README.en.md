@@ -1,11 +1,15 @@
 # melos-theme-aria (Aria)
 
-Aria is a magazine-style flagship source theme for [Melos](../melos/README.en.md), featuring 1/2/3-column home layouts, per-page-type left/right sidebars, light/dark modes, focus reading mode, activity heatmaps, and zero external runtime dependencies.
+Aria is a magazine-style flagship source theme for [Melos](https://github.com/daniellauyu/melos), featuring 1/2/3-column home layouts, per-page-type left/right sidebars, light/dark modes, focus reading mode, activity heatmaps, and zero external runtime dependencies.
 
 ## Compatibility Matrix
 
 | Aria Version | Theme API Version | Compatible Melos Version |
 | --- | :---: | --- |
+| `0.1.4` | `1` | `>= 0.1.22` |
+| `0.1.3` | `1` | `>= 0.1.22` |
+| `0.1.2` | `1` | `>= 0.1.21` |
+| `0.1.1` | `1` | `>= 0.1.20` |
 | `0.1.0` | `1` | `>= 0.1.18` |
 
 ## Installation & Upgrade
@@ -45,4 +49,4 @@ See [README.md](./README.md) for the full Chinese documentation.
 
 ## License
 
-License selection is pending final confirmation by the maintainer prior to public release.
+Licensed under the [MIT License](./LICENSE). Please preserve the copyright and license notice in copies or substantial portions of the software. Attribution to Melos and Aria is appreciated.

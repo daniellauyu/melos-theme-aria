@@ -2,13 +2,37 @@
 
 All notable changes to `melos-theme-aria` will be documented in this file.
 
-## Unreleased
+## [0.1.4] - 2026-12-14
+
+### Added
+
+- Added MIT `LICENSE` and standalone repository metadata.
+
+### Fixed
+
+- Raised `melosVersion.min` in `theme.json` to `0.1.22` to match required host APIs.
+- Guarded `aria-theme.js` focus-mode keydown and URL parsing, added `noopener noreferrer` on external links, and fixed surrogate-pair avatar initials in `FooterDirectory.astro`.
+- Resolved test asset paths via `import.meta.url` so `node --test` works from any working directory.
+
+## [0.1.3] - 2026-12-14
+
+### Added
 
 - Track home-page engagement and announcement impressions, clicks, and reading time with Melos analytics.
 
+## [0.1.2] - 2026-12-13
+
+### Changed
+
 - Use the current Melos admin entry for the signed-in writing shortcut, theme settings links, and branding uploads.
 
-## [0.1.0] - Unreleased
+## [0.1.1] - 2026-12-13
+
+### Added
+
+- Pure-CSS starry-sky light/dark background pattern.
+
+## [0.1.0] - 2026-12-13
 
 ### Added
 - Standalone Melos source theme package (`theme.json`, `themeApiVersion: 1`, `melosVersion.min: 0.1.18`).
@@ -18,4 +42,4 @@ All notable changes to `melos-theme-aria` will be documented in this file.
 - Light/dark appearance mode picker with full keyboard support (`ArrowUp`/`ArrowDown`/`Home`/`End`/`Escape`/`Tab` focusout).
 - Generic `--melos-*` CSS custom property mapping on `:root` for Melos shared components.
 - Configuration JSON export/import and unsaved live preview support.
-- Standalone Node test suite (15 tests).
+- Standalone Node test suite (16 tests).

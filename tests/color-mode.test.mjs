@@ -1,15 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
+const themeRoot = fileURLToPath(new URL('..', import.meta.url));
+
 describe('Aria', () => {
   it('客户端初始化脚本、交互脚本与主题资源清单保持一致', () => {
-    const root = process.cwd();
-    const initScript = readFileSync(join(root, 'public/aria-theme-init.js'), 'utf8');
-    const themeScript = readFileSync(join(root, 'public/aria-theme.js'), 'utf8');
-    const assets = JSON.parse(readFileSync(join(root, 'theme.json'))).assets;
+    const initScript = readFileSync(join(themeRoot, 'public/aria-theme-init.js'), 'utf8');
+    const themeScript = readFileSync(join(themeRoot, 'public/aria-theme.js'), 'utf8');
+    const assets = JSON.parse(readFileSync(join(themeRoot, 'theme.json'))).assets;
 
     assert.ok(initScript.includes("saved === 'auto'"));
     assert.ok(initScript.includes('data-mode-pref'));
@@ -35,7 +37,7 @@ describe('Aria', () => {
       attrs.set('data-theme-preview', '');
       attrs.set('data-color-mode', 'light');
     }
-    const init = readFileSync(join(process.cwd(), 'public/aria-theme-init.js'), 'utf8');
+    const init = readFileSync(join(themeRoot, 'public/aria-theme-init.js'), 'utf8');
     runInNewContext(init, {
       window: {},
       localStorage: {
@@ -59,7 +61,7 @@ describe('Aria', () => {
   });
 
   it('外观菜单支持方向键、Home/End、Esc 恢复焦点，且 Tab 失焦离开后关闭并停止拦截方向键', () => {
-    const script = readFileSync(join(process.cwd(), 'public/aria-theme.js'), 'utf8');
+    const script = readFileSync(join(themeRoot, 'public/aria-theme.js'), 'utf8');
     const listeners = new Map();
     class FakeElement {
       constructor(tag, attrs = {}) {
