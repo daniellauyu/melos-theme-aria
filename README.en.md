@@ -1,5 +1,7 @@
 # Aria · 咏叹 (`melos-theme-aria`)
 
+<p><a href="./README.md">🇨🇳 简体中文</a> · 🇺🇸 <strong>English</strong></p>
+
 > Words as song, pages as an aria.
 
 **Aria** is the flagship magazine-style standalone source theme for [Melos](https://github.com/daniellauyu/melos), an AI-native, Markdown-native, database-free open-source blogging system. Built with pure Astro, CSS, and vanilla browser scripts with **zero external runtime dependencies**.
@@ -28,6 +30,7 @@ While Melos ships with minimalist built-in themes (`Ink` and `Minimal`), **Aria*
 
 | Aria Version | Theme API Version | Compatible Melos Version |
 | --- | :---: | --- |
+| `0.1.8` | `1` | `>= 0.1.32` (supports independent Admin hot-update) |
 | `0.1.7` | `1` | `>= 0.1.22` |
 | `0.1.6` | `1` | `>= 0.1.22` |
 | `0.1.5` | `1` | `>= 0.1.22` |
