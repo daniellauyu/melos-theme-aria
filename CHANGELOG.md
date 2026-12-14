@@ -2,6 +2,12 @@
 
 All notable changes to `melos-theme-aria` will be documented in this file.
 
+## [0.1.7] - 2026-12-14
+
+### Changed
+
+- Rewrote Chinese and English READMEs with the Aria naming story, slogan, structured feature overview, and updated compatibility matrix.
+
 ## [0.1.6] - 2026-12-14
 
 ### Fixed

@@ -1,11 +1,34 @@
-# melos-theme-aria (Aria)
+# Aria · 咏叹 (`melos-theme-aria`)
 
-Aria is a magazine-style flagship source theme for [Melos](https://github.com/daniellauyu/melos), featuring 1/2/3-column home layouts, per-page-type left/right sidebars, light/dark modes, focus reading mode, activity heatmaps, and zero external runtime dependencies.
+> Words as song, pages as an aria.
+
+**Aria** is the flagship magazine-style standalone source theme for [Melos](https://github.com/daniellauyu/melos), an AI-native, Markdown-native, database-free open-source blogging system. Built with pure Astro, CSS, and vanilla browser scripts with **zero external runtime dependencies**.
+
+## Story & Naming
+
+- **Melos** (*Greek: μέλος*, melody / song) — *"Life as poetry, words as song."*
+- **Aria** (*Italian: aria*, expressive solo piece in opera) — the centerpiece vocal showcase of a musical work.
+
+While Melos ships with minimalist built-in themes (`Ink` and `Minimal`), **Aria** provides a rich, editorial magazine stage for long-form essays, curated topics, moments, and personal expression — combining multi-column layouts, interactive reading tools, and light/dark aesthetics without external bloat.
+
+---
+
+## Highlights
+
+- **Flexible Multi-Column Layouts**: Classic 2-column (default), Magazine 3-column, and Minimal 1-column home presets, plus per-page-type custom left/right sidebars across articles, moments, archives, taxonomies, photos, links, search, and custom pages.
+- **14 Draggable Sidebar Widgets & Smart Sticky Rails**: Reorderable via drag handle or keyboard (`ArrowUp`/`ArrowDown`); desktop rails independently dock top/bottom according to rail height and leave the viewport cleanly with the main column.
+- **Focused Long-Form Reading**: Reading progress bar, TOC active highlight, Focus Reading Mode (`Esc` to exit), local reading-position resume (up to 20 posts), image lightbox with 2× zoom, collapsible code blocks with full copy, and responsive wide tables.
+- **Light / Dark / System Modes & Visual Customization**: Full keyboard-accessible appearance picker (`ArrowUp`/`ArrowDown`/`Home`/`End`/`Escape`/`Tab`), pure-CSS day/night background patterns (including Starry Sky & grid), custom cover banners, and 9:4 author card covers.
+- **Configuration Sharing & Live Preview**: 9 organized admin setting tabs (8 custom forms + manifest-driven typography controls), unsaved live preview, and privacy-safe JSON export/import of display-only settings.
+- **Native Melos Ecosystem Integration**: Compatible with Melos automatic analytics tracking (home & announcement engagement), randomized admin URLs, offline Markdown diagram & KaTeX math viewports, and static HTML snapshot export.
+
+---
 
 ## Compatibility Matrix
 
 | Aria Version | Theme API Version | Compatible Melos Version |
 | --- | :---: | --- |
+| `0.1.7` | `1` | `>= 0.1.22` |
 | `0.1.6` | `1` | `>= 0.1.22` |
 | `0.1.5` | `1` | `>= 0.1.22` |
 | `0.1.4` | `1` | `>= 0.1.22` |
@@ -14,40 +37,43 @@ Aria is a magazine-style flagship source theme for [Melos](https://github.com/da
 | `0.1.1` | `1` | `>= 0.1.20` |
 | `0.1.0` | `1` | `>= 0.1.18` |
 
-## Installation & Upgrade
+---
+
+## Installation, Upgrade & Rollback
 
 From your Melos repository root:
 
 ```bash
 # Install or upgrade from a local Aria checkout
-node scripts/install-theme.mjs ../melos-theme-aria
+npm run theme:install -- ../melos-theme-aria
+npm run check
+npm run build
+npm start
 
 # Roll back to a previous checkout / tag
-node scripts/install-theme.mjs /path/to/melos-theme-aria-v0.1.0
+npm run theme:install -- /path/to/melos-theme-aria-previous
+npm run build
 
 # Uninstall (preserves site.yml themeOptions.aria and falls back to built-in Ink)
-node scripts/install-theme.mjs --remove aria
+npm run theme:remove -- aria
+npm run build
 ```
 
-After installing or upgrading, rebuild Melos (`npm run build`) and switch to **Aria** under **Theme settings** in the Melos admin console. If your Melos installation uses a generated admin URL, open the URL saved during setup.
+Switch to **Aria** under **Appearance → Theme Library** in your Melos admin console.
 
-## Local Joint Development & Tests
+## Local Development & Tests
 
 ```bash
-# Run Aria standalone tests
+# Run Aria standalone test suite (zero dependencies)
 npm test
 
-# From the joint workspace root
+# Watch and sync Aria source into ../melos
 npm run dev
 ```
 
-## Configuration Sharing
-
-Aria supports exporting and importing display-only JSON settings under **Theme settings → Aria → Advanced settings** (colors, layout presets, appearance toggles, and typography values — excluding personal data and secrets).
-
 ## Chinese Documentation
 
-See [README.md](./README.md) for the full Chinese documentation.
+See [README.md](./README.md) for the complete Chinese guide and detailed configuration reference.
 
 ## License
 
