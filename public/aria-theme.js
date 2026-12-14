@@ -218,6 +218,7 @@
   var collapseMax = Number(body.getAttribute('data-cb-collapse') || '0');
   var allowCopy = body.getAttribute('data-code-copy') !== '0';
   document.querySelectorAll('.prose pre').forEach(function (pre, index) {
+    if (pre.hasAttribute('data-melos-diagram') || pre.closest('.melos-diagram')) return;
     var foldable = collapseMax > 0 && pre.scrollHeight > collapseMax + 40;
     if (!allowCopy && !foldable) return;
     var frame = document.createElement('div');

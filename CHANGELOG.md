@@ -2,6 +2,12 @@
 
 All notable changes to `melos-theme-aria` will be documented in this file.
 
+## [0.1.6] - 2026-12-14
+
+### Fixed
+
+- Skipped code-block toolbar wrapping on `[data-melos-diagram]` blocks so Markdown diagrams render cleanly inside Melos's interactive viewport.
+
 ## [0.1.5] - 2026-12-14
 
 ### Changed
