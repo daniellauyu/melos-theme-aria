@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="20" role="img" aria-label="Melos: &gt;= 0.1.32">
+  <title>Melos: &gt;= 0.1.32</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
+    <stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <clipPath id="r">
+    <rect width="108" height="20" rx="3" fill="#fff"/>
+  </clipPath>
+  <g clip-path="url(#r)">
+    <rect width="46" height="20" fill="#555"/>
+    <rect x="46" width="62" height="20" fill="#3f8f29"/>
+    <rect width="108" height="20" fill="url(#s)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,PingFang SC,Microsoft YaHei,sans-serif" text-rendering="geometricPrecision" font-size="11">
+    <text aria-hidden="true" x="23.0" y="15" fill="#010101" fill-opacity=".3">Melos</text>
+    <text x="23.0" y="14">Melos</text>
+    <text aria-hidden="true" x="77.0" y="15" fill="#010101" fill-opacity=".3">&gt;= 0.1.32</text>
+    <text x="77.0" y="14">&gt;= 0.1.32</text>
+  </g>
+</svg>

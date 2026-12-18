@@ -6,11 +6,11 @@
 </p>
 
 <p align="center">
-  <code>v0.1.8</code> ·
-  <code>Theme API v1</code> ·
-  <code>Melos &gt;= 0.1.32</code> ·
-  <code>0 Runtime Deps</code> ·
-  <a href="./LICENSE">MIT License</a>
+  <a href="./CHANGELOG.md"><img alt="版本 v0.1.8" src="./docs/badges/version-zh.svg" /></a>
+  <img alt="Theme API v1" src="./docs/badges/api.svg" />
+  <a href="https://github.com/daniellauyu/melos"><img alt="兼容 Melos >= 0.1.32" src="./docs/badges/melos-zh.svg" /></a>
+  <img alt="运行时依赖 0 外部依赖" src="./docs/badges/deps-zh.svg" />
+  <a href="./LICENSE"><img alt="MIT License" src="./docs/badges/license.svg" /></a>
 </p>
 
 <p align="center">
