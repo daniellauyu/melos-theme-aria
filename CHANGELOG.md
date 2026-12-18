@@ -2,6 +2,12 @@
 
 All notable changes to `melos-theme-aria` will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- Redesigned Chinese and English READMEs with a centered hero strip, in-page TOC, theme structure & contract table, feature matrix with clear scope boundaries, intent-based Quick Start routing table, and copy-for-Agent validation prompts.
+
 ## [0.1.7] - 2026-12-14
 
 ### Changed
