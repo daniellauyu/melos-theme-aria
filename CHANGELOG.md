@@ -4,6 +4,13 @@ All notable changes to `melos-theme-aria` will be documented in this file.
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-19
+
+### Fixed
+
+- Check for an existing GitHub Release before publishing. Create a new release with the archive and checksum, or replace those assets with `gh release upload --clobber` on a rerun.
+- Include both READMEs, badges, changelog, contribution guide and security policy in the archive. Test the generated tarball against local links in both languages.
+
 ### Changed
 
 - Redesigned Chinese and English READMEs with self-hosted flat SVG badges, an in-page TOC, theme structure & contract table, feature matrix with clear scope boundaries, intent-based Quick Start routing table, and copy-for-Agent validation prompts.

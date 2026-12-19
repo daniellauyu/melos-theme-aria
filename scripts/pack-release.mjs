@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = resolve(rootDir, process.argv[2] || 'dist-release');
-const includePaths = ['theme.json', 'package.json', 'src', 'public', 'LICENSE', 'README.md'];
+const includePaths = ['theme.json', 'package.json', 'src', 'public', 'LICENSE', 'README.md', 'README.en.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/badges'];
 
 async function copyTree(from, to, rel) {
   const name = rel.split('/').at(-1);

@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Version v0.1.8" src="./docs/badges/version-en.svg" /></a>
+  <a href="./CHANGELOG.md"><img alt="Version v0.1.9" src="./docs/badges/version-en.svg" /></a>
   <img alt="Theme API v1" src="./docs/badges/api.svg" />
   <a href="https://github.com/daniellauyu/melos"><img alt="Melos >= 0.1.32" src="./docs/badges/melos-en.svg" /></a>
   <img alt="Runtime Deps Zero" src="./docs/badges/deps-en.svg" />
@@ -126,11 +126,13 @@ Verify the sibling melos-theme-aria and melos repositories:
 
 ## Compatibility Matrix
 
-Current version: `0.1.8` (`themeApiVersion: 1`).
+Version 0.1.9 fixes first-time GitHub Release creation and bundles both READMEs, badges and the changelog for offline reading.
+
+Current version: `0.1.9` (`themeApiVersion: 1`).
 
 | Aria Version | Theme API Version | Compatible Melos Version |
 | --- | :---: | --- |
-| `0.1.8` | `1` | `>= 0.1.32` (supports independent Admin hot-update) |
+| `0.1.9` | `1` | `>= 0.1.32` (supports independent Admin hot-update) |
 | `0.1.7` – `0.1.3` | `1` | `>= 0.1.22` |
 | `0.1.2` | `1` | `>= 0.1.21` |
 | `0.1.1` | `1` | `>= 0.1.20` |
