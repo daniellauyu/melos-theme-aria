@@ -1,5 +1,7 @@
 ---
 import { sidebarGroups, sidebarLayout } from './sidebar';
+import { commentFriend } from './comment-friend';
+import CommentFriendIcon from './CommentFriendIcon.astro';
 import SidebarToc from './SidebarToc.astro';
 import {
   AdPlacement, ActivityHeatmap, AwesomeIcon, CommentBadges, CoverImage, ModuleSlot, SiteLogo, SiteMenu, SiteStatsCard,
@@ -13,7 +15,9 @@ import AriaModeMenu from './AriaModeMenu.astro';
 
 const { site, nav, toc, showAside, publishedPosts, publishedMoments, publishedPages, asideHeatmap, footerStats } = Astro.props;
 const { showAdminShortcut, adminEntry, showRandomPost, isArticle, isHome } = Astro.props;
-const { recentComments } = Astro.props;
+const recentComments = Astro.props.recentComments.map(comment => ({
+  ...comment, ...commentFriend(comment.badges, site.aside.recentCommentFriendStyle),
+}));
 const { popularPosts = [] } = Astro.props;
 const { footerLinks, footerFriends, themeAssetUrl } = Astro.props;
 const { primary: side, secondary: otherSide, primaryCards, secondaryCards, custom } = sidebarLayout(site.aside, Astro.props.page);
@@ -332,14 +336,19 @@ const siteStatsRows = showAside && displayedCards.has('stats')
                   <h2 class="aside-card-head aside-recent-comments-title" id={`aside-recent-comments-title${idSuffix}`}>最新评论</h2>
                   <div class="aside-card-body">
                     <ul class:list={['aside-comment-list', site.aside.recentCommentAvatarShape === 'circle' && 'is-circle']}>
-                      {recentComments.map(({ author, createdAt, excerpt, targetTitle, href, avatar, badges }) => (
+                      {recentComments.map(({ author, createdAt, excerpt, targetTitle, href, avatar, badges, marker }) => (
                         <li>
                           <a class="aside-comment" {href}>
                             <span class="aside-comment-head">
-                              <img src={avatar.src} alt="" width="30" height="30" loading="lazy" decoding="async"
-                                referrerpolicy="no-referrer" data-comment-avatar data-fallback-src={avatar.fallback} />
+                              <span class="aside-comment-avatar" data-friend={marker}>
+                                <img src={avatar.src} alt={marker === 'ring' ? '本站友链' : ''} title={marker === 'ring' ? '本站友链' : undefined}
+                                  width="32" height="32" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                                  data-comment-avatar data-fallback-src={avatar.fallback} />
+                                {marker === 'corner' && <CommentFriendIcon />}
+                              </span>
                               <span class="aside-comment-identity">
                                 <strong class="aside-comment-author">{author}</strong>
+                                {marker === 'icon' && <CommentFriendIcon />}
                                 <CommentBadges {badges} compact />
                               </span>
                               <time datetime={createdAt}>{recentCommentDate.format(new Date(createdAt))}</time>

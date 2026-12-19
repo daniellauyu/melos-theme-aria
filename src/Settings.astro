@@ -818,6 +818,16 @@ const accentPresets = [
           </select>
           <p class="hint">用于首页最新评论、文章评论区和楼中楼回复。</p>
         </div>
+        <div class="field">
+          <label for="aside_recentCommentFriendStyle">最新评论友链标识</label>
+          <select id="aside_recentCommentFriendStyle" name="aside_recentCommentFriendStyle" aria-describedby="recent-comment-friend-help">
+            <option value="badge" selected={site.aside.recentCommentFriendStyle === 'badge'}>文字徽章（默认）</option>
+            <option value="corner" selected={site.aside.recentCommentFriendStyle === 'corner'}>头像右下角标</option>
+            <option value="icon" selected={site.aside.recentCommentFriendStyle === 'icon'}>昵称后链接图标</option>
+            <option value="ring" selected={site.aside.recentCommentFriendStyle === 'ring'}>头像绿色描边</option>
+          </select>
+          <p class="hint" id="recent-comment-friend-help">仅影响侧栏「最新评论」中的友链徽章，保留等级等其他徽章。需在评论设置中开启友链徽章。</p>
+        </div>
       </div>
 
       <div class="field-grid">

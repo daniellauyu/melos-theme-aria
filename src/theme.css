@@ -2,6 +2,7 @@
 
 :root {
   --aria-theme: #fb6c28;
+  --aria-comment-friend: #078359;
   --aria-theme-hover: #e55b19;
   --aria-theme-soft: #fff2eb;
   --aria-bg: #efefef;
@@ -57,6 +58,7 @@
 
 html[data-mode='dark'] {
   --aria-theme: #9999ff;
+  --aria-comment-friend: #55dca7;
   --aria-theme-hover: #b2b2ff;
   --aria-theme-soft: rgba(153, 153, 255, 0.14);
   --aria-bg: #222225;
@@ -1798,8 +1800,45 @@ html[data-mode='dark'] .theme-aria .entry-thumb {
   line-height: 1.3;
 }
 
-.theme-aria .aside-comment img {
+.theme-aria .aside-comment-avatar,
+.theme-aria .aside-comment-head > img {
   grid-row: 1 / 3;
+}
+
+.theme-aria .aside-comment-avatar {
+  position: relative;
+}
+
+.theme-aria .aside-comment-avatar[data-friend="ring"] img {
+  box-shadow: 0 0 0 1.5px var(--aria-comment-friend);
+}
+
+.theme-aria .aside-comment-friend {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--aria-comment-friend);
+}
+
+.theme-aria .aside-comment-avatar .aside-comment-friend {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  color: #fff;
+  background: #078359;
+  box-shadow: 0 0 0 2px var(--aria-surface);
+}
+
+.theme-aria .aside-comment-avatar .aside-comment-friend svg {
+  width: 10px;
+  height: 10px;
+}
+
+.theme-aria .aside-comment img {
+  display: block;
   width: 32px;
   height: 32px;
   border-radius: 7px;

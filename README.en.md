@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Version v0.1.10" src="./docs/badges/version-en.svg" /></a>
+  <a href="./CHANGELOG.md"><img alt="Version v0.1.11" src="./docs/badges/version-en.svg" /></a>
   <img alt="Theme API v1" src="./docs/badges/api.svg" />
   <a href="https://github.com/daniellauyu/melos"><img alt="Melos >= 0.1.32" src="./docs/badges/melos-en.svg" /></a>
   <img alt="Runtime Deps Zero" src="./docs/badges/deps-en.svg" />
@@ -126,12 +126,13 @@ Verify the sibling melos-theme-aria and melos repositories:
 
 ## Compatibility Matrix
 
-Version 0.1.10 keeps recent comment badges beside the nickname, truncates long names with an ellipsis and moves the date to a second line. This CSS update can be installed independently from Admin.
+Melos 0.1.46 with Aria 0.1.11 adds four friend indicators under Theme settings → Sidebar → Recent comments. Choose a text badge (default), avatar corner icon, inline link icon or green avatar outline. This version requires both the new core and rebuilt theme templates.
 
-Current version: `0.1.10` (`themeApiVersion: 1`).
+Current version: `0.1.11` (`themeApiVersion: 1`).
 
 | Aria Version | Theme API Version | Compatible Melos Version |
 | --- | :---: | --- |
+| `0.1.11` | `1` | `>= 0.1.46` (rebuild with the new templates) |
 | `0.1.9` – `0.1.10` | `1` | `>= 0.1.32` (supports independent Admin hot-update) |
 | `0.1.7` – `0.1.3` | `1` | `>= 0.1.22` |
 | `0.1.2` | `1` | `>= 0.1.21` |

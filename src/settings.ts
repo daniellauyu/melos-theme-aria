@@ -199,6 +199,7 @@ export function parseSettings(activeTab: string, form: FormData, current: { aria
         showRecentComments: form.get('aside_showRecentComments') === 'on',
         recentCommentsCount: Number(formString(form, 'aside_recentCommentsCount') || 5),
         recentCommentAvatarShape: formString(form, 'aside_recentCommentAvatarShape') === 'circle' ? 'circle' : 'rounded',
+        recentCommentFriendStyle: formString(form, 'aside_recentCommentFriendStyle') || current.aside.recentCommentFriendStyle,
         showMoments: form.get('aside_showMoments') === 'on',
         showTags: form.get('aside_showTags') === 'on',
         maxTags: Number(formString(form, 'aside_maxTags') || 20),

@@ -4,6 +4,13 @@ All notable changes to `melos-theme-aria` will be documented in this file.
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-19
+
+### Added
+
+- Allow a friend badge, avatar corner icon, inline link icon or green avatar outline in recent comments. Keep the existing text badge by default and preserve level and custom badges.
+- Respect the friend badge switch, leave non-friends and full comment threads unchanged, and support light and dark modes. Requires Melos 0.1.46 and rebuilt server templates. A CSS-only update cannot add the setting.
+
 ## [0.1.10] - 2026-12-19
 
 ### Fixed

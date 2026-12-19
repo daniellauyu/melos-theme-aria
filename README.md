@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="版本 v0.1.10" src="./docs/badges/version-zh.svg" /></a>
+  <a href="./CHANGELOG.md"><img alt="版本 v0.1.11" src="./docs/badges/version-zh.svg" /></a>
   <img alt="Theme API v1" src="./docs/badges/api.svg" />
   <a href="https://github.com/daniellauyu/melos"><img alt="兼容 Melos >= 0.1.32" src="./docs/badges/melos-zh.svg" /></a>
   <img alt="运行时依赖 0 外部依赖" src="./docs/badges/deps-zh.svg" />
@@ -125,12 +125,13 @@ npm run dev
 
 ## 版本兼容矩阵
 
-0.1.10 优化「最新评论」侧栏。昵称与徽章同行，超长昵称显示省略号，日期移至第二行。本次仅调整样式，可通过后台独立更新。
+Melos 0.1.46 与 Aria 0.1.11 支持在「主题设置 → 侧边栏与博主 → 最新评论友链标识」选择文字徽章（默认）、头像右下角标、昵称后链接图标或头像绿色描边。需同步更新核心并重新构建主题模板。
 
-当前版本为 `0.1.10`，声明主题接口 `themeApiVersion: 1`。
+当前版本为 `0.1.11`，声明主题接口 `themeApiVersion: 1`。
 
 | Aria 版本 | 主题接口版本 | 兼容 Melos 版本 |
 | --- | :---: | --- |
+| `0.1.11` | `1` | `>= 0.1.46` （需同步构建新模板） |
 | `0.1.9` – `0.1.10` | `1` | `>= 0.1.32`（支持后台独立热更新） |
 | `0.1.7` – `0.1.3` | `1` | `>= 0.1.22` |
 | `0.1.2` | `1` | `>= 0.1.21` |
