@@ -4,6 +4,14 @@ All notable changes to `melos-theme-aria` will be documented in this file.
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-19
+
+### Fixed
+
+- Keep friend and level badges on the same line as the nickname in the recent comments sidebar. Long names now truncate with an ellipsis before the badges wrap.
+- Align the date below the nickname and center the 32 px avatar across both rows so single- and double-badge entries have consistent spacing.
+- This change only affects theme CSS. Install it through the Aria updater without restarting Melos or rebuilding the container.
+
 ## [0.1.9] - 2026-12-19
 
 ### Fixed
