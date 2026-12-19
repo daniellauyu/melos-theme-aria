@@ -4,6 +4,8 @@ All notable changes to `melos-theme-aria` will be documented in this file.
 
 ## [Unreleased]
 
+- Share the friend indicator setting across recent comments, comments and replies. The avatar corner icon is gold for homepage links and green for inner-page links. Requires the matching core and rebuilt templates.
+
 ## [0.1.11] - 2026-12-19
 
 ### Added

@@ -126,7 +126,7 @@ Verify the sibling melos-theme-aria and melos repositories:
 
 ## Compatibility Matrix
 
-Melos 0.1.46 with Aria 0.1.11 adds four friend indicators under Theme settings → Sidebar → Recent comments. Choose a text badge (default), avatar corner icon, inline link icon or green avatar outline. This version requires both the new core and rebuilt theme templates.
+Theme settings → Sidebar → Comment friend indicator controls the sidebar, comments and replies. Only the avatar corner icon distinguishes homepage links (gold) from inner-page links (green). Choose a text badge (default), avatar corner icon, inline link icon or green avatar outline. This version requires both the new core and rebuilt theme templates.
 
 Current version: `0.1.11` (`themeApiVersion: 1`).
 

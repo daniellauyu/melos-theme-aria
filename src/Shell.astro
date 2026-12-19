@@ -4,7 +4,7 @@ import { commentFriend } from './comment-friend';
 import CommentFriendIcon from './CommentFriendIcon.astro';
 import SidebarToc from './SidebarToc.astro';
 import {
-  AdPlacement, ActivityHeatmap, AwesomeIcon, CommentBadges, CoverImage, ModuleSlot, SiteLogo, SiteMenu, SiteStatsCard,
+  AdPlacement, ActivityHeatmap, AwesomeIcon, CommentBadges, FriendCorner, CoverImage, ModuleSlot, SiteLogo, SiteMenu, SiteStatsCard,
   SOCIAL_URL_CHANNELS, buildSiteStatsRows, commentsEnabled, contentPath, createSiteRuntimeClock,
   excerpt, formatDate, normalizeHost, orderedCategoryTerms, postListPath, renderFooterLinks, renderNoticeHtml,
   sectionPath, taxonomyPath, type ShellProps as Props,
@@ -336,7 +336,7 @@ const siteStatsRows = showAside && displayedCards.has('stats')
                   <h2 class="aside-card-head aside-recent-comments-title" id={`aside-recent-comments-title${idSuffix}`}>最新评论</h2>
                   <div class="aside-card-body">
                     <ul class:list={['aside-comment-list', site.aside.recentCommentAvatarShape === 'circle' && 'is-circle']}>
-                      {recentComments.map(({ author, createdAt, excerpt, targetTitle, href, avatar, badges, marker }) => (
+                      {recentComments.map(({ author, createdAt, excerpt, targetTitle, href, avatar, badges, marker, friendPlacement }) => (
                         <li>
                           <a class="aside-comment" {href}>
                             <span class="aside-comment-head">
@@ -344,7 +344,7 @@ const siteStatsRows = showAside && displayedCards.has('stats')
                                 <img src={avatar.src} alt={marker === 'ring' ? '本站友链' : ''} title={marker === 'ring' ? '本站友链' : undefined}
                                   width="32" height="32" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                                   data-comment-avatar data-fallback-src={avatar.fallback} />
-                                {marker === 'corner' && <CommentFriendIcon />}
+                                {marker === 'corner' && <FriendCorner placement={friendPlacement} />}
                               </span>
                               <span class="aside-comment-identity">
                                 <strong class="aside-comment-author">{author}</strong>

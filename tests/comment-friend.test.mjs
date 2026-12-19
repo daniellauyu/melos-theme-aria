@@ -27,3 +27,12 @@ it('没有友链徽章时不会增加标记', () => {
     }
   }
 });
+
+it('仅头像角标携带首页或内页友链位置，等级徽章不受影响', () => {
+  for (const friendPlacement of ['home', 'page']) {
+    const all = [{ ...friend, friendPlacement }, level];
+    assert.deepEqual(commentFriend(all, 'corner'), { marker: 'corner', friendPlacement, badges: [level] });
+    assert.deepEqual(commentFriend(all, 'icon'), { marker: 'icon', badges: [level] });
+    assert.deepEqual(commentFriend(all, 'badge').badges, all);
+  }
+});
