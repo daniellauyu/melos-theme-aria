@@ -144,6 +144,20 @@ npm run dev
 - **内页 Banner 与搜索页**：在「页面标题与布局」为动态、归档、分类、标签配置顶部 Banner（推荐 2000 × 176，核心图形居中 880px 内）；在「搜索页」可配置提示语、彩色热词、分类描边与本地自动压缩 WebP 装饰图。
 - **配置导入与导出**：在「高级设置」导出/导入无个人信息的展示配置 JSON（上限 16 KB），不涉及作者资料、公告、站点链接或自定义 CSS。
 
+<!-- no-claude-policy:start -->
+## No Claude / 禁止使用 Claude
+
+**项目贡献与使用声明**
+
+本主题维护者明确反对 Anthropic 及其关联方抓取、索引或利用本仓库内容。请勿在向本主题提交的代码、文档、Issue 或 PR 的开发、审查与构建流程中使用 Anthropic 的 Claude 服务（包括 Claude Code、Claude API 及相关代理），亦请勿将本仓库内容发送至上述服务。
+
+**自动访问声明**
+
+本主题维护者明确反对 Anthropic 及其爬虫/代理（包括但不限于 `ClaudeBot`、`Claude-SearchBot`、`Claude-User`、`Claude-Web`、`anthropic-ai`、`Claude-Agent`）抓取、索引或将本主题内容用于模型训练、评估及检索。
+
+> This notice states the project's contribution rules and the maintainers' preferences regarding Anthropic / Claude. It does not amend the existing MIT License in [LICENSE](./LICENSE).
+<!-- no-claude-policy:end -->
+
 ## 参与贡献与开源协议
 
 欢迎通过 [Issues](https://github.com/daniellauyu/melos-theme-aria/issues) 反馈问题或提交 PR，贡献指南见 [CONTRIBUTING.md](./CONTRIBUTING.md)，安全说明见 [SECURITY.md](./SECURITY.md)，完整变更记录见 [CHANGELOG.md](./CHANGELOG.md)。

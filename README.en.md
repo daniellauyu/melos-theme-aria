@@ -145,6 +145,20 @@ Current version: `0.1.11` (`themeApiVersion: 1`).
 - **Inner Banners & Search**: Configure section banners (recommended 2000 × 176 with core artwork centered within 880px) under **Page Titles & Layout**, and customize search placeholders, trending tags, and auto-compressed WebP artwork under **Search**.
 - **Config Export/Import**: Export or import display-only JSON settings (up to 16 KB) under **Advanced** without exposing personal profile details, announcements, or custom CSS.
 
+<!-- no-claude-policy:start -->
+## No Claude Policy
+
+**Contribution & Usage Notice**
+
+The maintainers explicitly oppose Anthropic and its affiliates crawling, indexing, or exploiting this theme repository. Please do not use Anthropic's Claude services (including Claude Code, the Claude API, or proxies) when contributing code, documentation, issues, or pull requests, and do not submit repository contents to those services.
+
+**Automated Access Opt-Out**
+
+The maintainers explicitly opt out of crawling, indexing, model training, evaluation, or retrieval by Anthropic and its automated agents (including but not limited to `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `Claude-Web`, `anthropic-ai`, and `Claude-Agent`).
+
+> This notice states the project's contribution rules and the maintainers' preferences regarding Anthropic / Claude. It does not amend the existing MIT License in [LICENSE](./LICENSE).
+<!-- no-claude-policy:end -->
+
 ## Contributing & License
 
 Issues and Pull Requests are welcome via [GitHub Issues](https://github.com/daniellauyu/melos-theme-aria/issues). See [CONTRIBUTING.md](./CONTRIBUTING.md), [SECURITY.md](./SECURITY.md), and [CHANGELOG.md](./CHANGELOG.md).
